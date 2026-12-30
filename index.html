@@ -149,7 +149,7 @@ h2.script{font-size:calc(45*var(--u));color:var(--maroon);line-height:1.2}
 .shlok,.gu{font-family:"Tiro Devanagari Hindi","Nirmala UI",serif;color:var(--maroon)}
 .shlok{font-size:20px;line-height:1.62;margin-bottom:18px}
 .gu{font-size:19px;margin-bottom:3px}
-.lead{margin:9px 0}
+.lead{margin:9px 0;text-wrap:balance}
 .lead i{font-size:16px}
 .fam{font-size:12px;letter-spacing:.2em;color:var(--maroon);margin-top:14px}
 .couple{margin:20px 0 0}
@@ -189,10 +189,10 @@ h2.script{font-size:calc(45*var(--u));color:var(--maroon);line-height:1.2}
 .tl .ln i{display:block;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:0 0;will-change:transform}
 .star{position:absolute;left:50%;width:18px;height:18px;margin-left:-9px;background:var(--gold);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
 .star.a{top:-3px}.star.z{bottom:-3px}
-.ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(46*var(--u));align-items:center;margin:0 0 62px}
+.ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(57*var(--u));align-items:center;margin:0 0 62px}
 .ev:last-of-type{margin-bottom:0}
 .ev .txt{text-align:left;order:2}
-.ev .ico img{width:112%;margin:0 -6%}
+.ev .ico img{width:106%;margin:0 -3%}
 .ev:nth-of-type(even) .txt{order:-1;text-align:right}
 .ev .txt>*{opacity:0;transform:translateX(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .ev:nth-of-type(even) .txt>*{transform:translateX(-18px)}
@@ -200,15 +200,16 @@ h2.script{font-size:calc(45*var(--u));color:var(--maroon);line-height:1.2}
 .ev .txt>:nth-child(2){transition-delay:.1s}.ev .txt>:nth-child(3){transition-delay:.2s}.ev .txt>:nth-child(4){transition-delay:.3s}.ev .txt>:nth-child(5){transition-delay:.38s}.ev .txt>:nth-child(n+6){transition-delay:.46s}
 .ev .ico{opacity:0;transform:translateY(22px) scale(.86);transition:opacity 1s .12s,transform 1.2s .12s var(--ease)}
 .ev.in .ico{opacity:1;transform:none}
-.node{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;z-index:1}
-.node:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--ivory)}
+/* in art units like the gap, so the wheel never touches the words */
+.node{position:absolute;left:50%;top:50%;width:calc(36*var(--u));height:calc(36*var(--u));margin:calc(-18*var(--u));z-index:1}
+.node:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--ivory)}
 .node img{position:relative;width:100%;height:100%;transform:scale(.2);opacity:0;transition:opacity .6s;will-change:transform}
-.node .star{top:11px;transition:opacity .5s}
+.node .star{top:calc(50% - 9px);transition:opacity .5s}
 .ev.in .node img{opacity:1}.ev.in .node .star{opacity:0}
 .when{font:500 10.5px/1.5 Cinzel,serif;letter-spacing:.12em;color:var(--emerald);text-transform:uppercase}
-.time{font:400 20px/1.35 "Great Vibes",cursive;color:#8d681d}
-.ev h3{font:400 calc(35*var(--u))/1.06 "Great Vibes","Segoe Script",cursive;color:var(--maroon);margin:2px 0 7px}
-.ven{font-weight:600;font-size:16px;line-height:1.28}
+.time{font:400 20px/1.35 "Great Vibes",cursive;color:#8d681d;text-wrap:balance}
+.ev h3{font:400 calc(32*var(--u))/1.12 "Great Vibes","Segoe Script",cursive;color:var(--maroon);margin:2px 0 7px}
+.ven{font-weight:600;font-size:16px;line-height:1.28;text-wrap:balance}
 .meta{font-size:14.5px;color:#6b5140;margin-bottom:5px}
 .ev a{display:block;color:var(--maroon);font-size:15.5px;font-weight:600;text-decoration:none;padding:5px 0}
 .ev a:last-child{color:var(--emerald)}
@@ -397,7 +398,7 @@ const INVITE = {
       "start": "2027-02-15T15:00:00+05:30"
     },
     {
-      "name": "Mahila Sangeet",
+      "name": "Sangeet",
       "icon": "sangeet",
       "start": "2027-02-15T18:00:00+05:30"
     }
@@ -518,7 +519,7 @@ const gcal = e => {
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>`, CAL = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>`;
 $("#tl").innerHTML = `<div class="ln"><i id="line"></i></div><b class="star a"></b>` + INVITE.events.map(e => `<article class="ev">
   <div class="ico"><img src="art/${esc(e.icon)}.webp" alt=""></div>
-  <div class="txt"><div class="when">${esc(fmt(e.start, {weekday: "long", day: "numeric", month: "long"}))}</div>
+  <div class="txt"><div class="when">${esc(fmt(e.start, {weekday: "long", day: "numeric", month: "long"})).replace(", ", ",<br>")}</div>
    <div class="time">${esc(e.time || fmt(e.start, {hour: "numeric", minute: "2-digit"}) + " onwards")}</div>
    <h3>${esc(e.name)}</h3>
    ${atVenue(e) ? `<div class="ven">${esc(INVITE.venue)}</div>` : ""}<div class="meta">${esc(INVITE.city)}</div>
