@@ -15,7 +15,7 @@
 <link rel="icon" href="art/diya.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 /* --u = one art unit: the scene is painted 375 units wide */
 :root{--u:calc(min(100vw,480px)/375);--maroon:#6e1a2c;--gold:#a8812f;--gold-l:#f5d78e;--emerald:#1f5e46;--ivory:#fbf3e6;--ink:#3d2418;--ease:cubic-bezier(.22,.7,.25,1)}
@@ -25,6 +25,8 @@ body.locked{overflow:hidden;height:100svh}
 img{display:block;height:auto;-webkit-user-drag:none;user-select:none}
 .col{width:100%;max-width:480px;margin:0 auto;background:var(--ivory);position:relative;overflow:clip}
 .script{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400}
+/* names: Great Vibes draws A like a small a */
+[data-f=bride],[data-f=groom]{font-family:Allura,"Segoe Script",cursive;-webkit-text-stroke:.012em}
 .caps{font-family:Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;font-size:11px;font-weight:500}
 
 /* ---------- opening scene ---------- */
