@@ -8,8 +8,8 @@
 <meta property="og:title" content="Anjali &amp; Lakhan · Wedding Invitation">
 <meta property="og:description" content="With the blessings of Lord Ganesha, you are warmly invited.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://anjaligotlucky.github.io/15-feb/">
-<meta property="og:image" content="https://anjaligotlucky.github.io/15-feb/og.jpg">
+<meta property="og:url" content="https://anjaliwedslakhan.vercel.app/">
+<meta property="og:image" content="https://anjaliwedslakhan.vercel.app/og.jpg">
 <meta property="og:image:width" content="900">
 <meta property="og:image:height" content="900">
 <link rel="icon" href="art/diya.webp">
@@ -31,22 +31,27 @@ img{display:block;height:auto;-webkit-user-drag:none;user-select:none}
 
 /* ---------- opening scene ---------- */
 .fix{position:fixed;top:0;left:50%;width:min(100vw,480px);height:100lvh;margin-left:calc(min(100vw,480px)/-2);overflow:hidden}
-.hero{--h:100svh;--shift:clamp(0px,(812*var(--u) - var(--h))*.74,112*var(--u));z-index:5;height:var(--h);background:#0b1036;cursor:pointer;will-change:opacity}
+.hero{--h:100svh;--shift:clamp(0px,(812*var(--u) - var(--h))*.74,112*var(--u));--nh:calc(var(--h) - 606*var(--u) + var(--shift));z-index:5;height:var(--h);background:#020309;cursor:pointer;will-change:opacity}
 .hero *{pointer-events:none}
 .hero .tap{pointer-events:auto}
 .opened.hero{pointer-events:none}
-.hero.gone,.birds.gone{visibility:hidden}
+.gone{visibility:hidden}
 .gone *,.away *{animation-play-state:paused!important}
 .away .petal{visibility:hidden}
-.abs,.sky,.sky i,.night,.zoom{position:absolute;inset:0}
-.sky i{transition:opacity 2.6s ease-in-out}
-.sky .morn{background:linear-gradient(#7fb4e6 0,#a9cdee 30%,#dfe3e4 47%,#fbe3b8 58%,#fbe3b8)}
-.sky .dawn{background:linear-gradient(#5a3a8a 0,#8c4f97 18%,#cf6f86 34%,#f29c63 47%,#ffd189 57%,#ffd189)}
-.sky .dark{background:linear-gradient(#050a2c 0,#101a52 30%,#2a2766 48%,#57366e 58%,#57366e)}
-.s1 .dark,.s2 .dawn{opacity:0}
-.sun{position:absolute;left:50%;bottom:calc(446*var(--u) - var(--shift));width:0;height:0;opacity:.01;transform:translateY(calc(120*var(--u)));transition:transform 3.6s var(--ease),opacity 1.6s}
-.s1 .sun{opacity:1;transform:none}
-.sun img{position:absolute;width:calc(720*var(--u));max-width:none;margin:calc(-360*var(--u));animation:spin 160s linear infinite}
+.abs,.sky,.birds,.night,.zoom{position:absolute;inset:0}
+/* s1 = sunrise: night lifts, dawn glows, the sun climbs. One slow ease for all, so nothing jumps. s2 = the sun is up: date, petals */
+.sky .morn{background:linear-gradient(#6faee6 0,#9cc8ee 30%,#cfe2ee 46%,#fbe9c6 58%,#fbe9c6)}
+.sky .dawn{background:linear-gradient(#33306f 0,#6b4590 18%,#c2648d 35%,#f39a6a 48%,#ffd08a 58%,#ffd08a);transition:opacity 3.6s 3.1s ease-in-out}
+.sky .dark{background:linear-gradient(#020309 0,#04061a 32%,#0b0d2a 47%,#191534 58%,#191534);transition:opacity 4.2s ease-in-out}
+.s1 .dark,.s1 .dawn{opacity:0}
+/* rises from behind the palace to the middle of the names */
+.sun{position:absolute;left:50%;top:calc(92*var(--u) + var(--nh)/2);width:0;height:0;transform:translateY(calc(var(--h)/2 + var(--shift)/2 - 189*var(--u)));transition:transform 6s cubic-bezier(.45,.12,.4,1);will-change:transform}
+.s1 .sun{transform:none}
+.sun img,.sun i{position:absolute;will-change:opacity}
+.sun img{width:calc(720*var(--u));max-width:none;margin:calc(-360*var(--u));opacity:0;transition:opacity 3s 1s ease-in-out}
+.s1 .sun img{opacity:1}
+.sun i{width:calc(330*var(--u));height:calc(330*var(--u));margin:calc(-165*var(--u));opacity:0;transition:opacity 1.6s .3s;background:radial-gradient(closest-side,#fffef6 0,#fff8d6 16%,rgba(255,238,170,.96) 18.5%,rgba(255,226,150,.45) 27%,rgba(255,226,160,.13) 46%,rgba(255,226,160,0) 80%)}
+.s1 .sun i{opacity:1}
 .zoom{will-change:transform;transform-origin:50% 62%}
 .garden{position:absolute;left:0;width:100%;bottom:calc(104*var(--u) - var(--shift))}
 .leaf{position:absolute;top:calc(118*var(--u));width:calc(128*var(--u))}
@@ -55,31 +60,31 @@ img{display:block;height:auto;-webkit-user-drag:none;user-select:none}
 .eleph{position:absolute;left:calc(282*var(--u));width:calc(92*var(--u));bottom:calc(272*var(--u) - var(--shift))}
 .rail{position:absolute;left:0;width:100%;bottom:calc(var(--shift)*-1)}
 .arch{position:absolute;top:0;left:0;width:100%}
-.night{background:linear-gradient(rgba(11,16,62,.66),rgba(15,19,72,.74) 60%,rgba(9,12,50,.80));transition:opacity 3s ease-in-out}
+.night{background:linear-gradient(rgba(1,2,8,.86),rgba(2,3,12,.86) 60%,rgba(1,2,8,.90));transition:opacity 4s ease-in-out}
 .s1 .night{opacity:0}
 .glow{opacity:.01;transition:opacity 1.5s .35s}
-.lit .glow{opacity:1}.s1 .glow{opacity:.01;transition:opacity 2.4s}
-.stars{position:absolute;inset:0;transition:opacity 1.6s}
+.lit .glow{opacity:1}.s1 .glow{opacity:.01;transition:opacity 3.2s .6s ease-in-out}
+.stars{position:absolute;inset:0;transition:opacity 2.6s}
 .stars b,.flies i{position:absolute;border-radius:50%;background:#fff}
 .stars i{position:absolute;inset:0;animation:twinkle 2.6s infinite alternate}.stars i:nth-child(2){animation-delay:-1.1s;animation-duration:3.4s}.stars i:nth-child(3){animation-delay:-2s;animation-duration:4.1s}
 .flies{position:absolute;inset:0;transition:opacity 2s}
 .flies i{width:5px;height:5px;background:radial-gradient(#fff7a8,rgba(255,226,90,.6) 40%,transparent 72%);box-shadow:0 0 9px 2px rgba(255,226,90,.35);animation:drift 5s ease-in-out infinite alternate}
-.s1 .stars,.s1 .flies{opacity:0}.s2 .stars,.s2 .flies,.s2 .dark,.s2 .night,.s2 .glow{visibility:hidden}
+.s1 .stars,.s1 .flies{opacity:0}.s2 .stars,.s2 .flies,.s2 .dark,.s2 .dawn,.s2 .night,.s2 .glow,.s2 .f{display:none}
 .diya{position:absolute;width:calc(17*var(--u))}
 .diya .f{position:absolute;left:50%;bottom:22%;width:220%;margin-left:-100%;opacity:.01;transform:scale(.3);transition:opacity .5s,transform .7s var(--ease);transform-origin:50% 72%}
 .diya .f img{width:100%;animation:flick 1.1s infinite alternate ease-in-out;transform-origin:50% 72%}
 .diya.first .f,.lit .diya .f{opacity:1;transform:none}
-.s2 .diya .f{opacity:.0;transition:opacity 2s!important}
-.names{position:absolute;left:0;right:0;top:calc(92*var(--u));--nh:calc(var(--h) - 606*var(--u) + var(--shift));height:var(--nh);text-align:center;will-change:transform,opacity}
-.names .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 2.2s;padding:0 calc(36*var(--u))}
+.s1 .diya .f{opacity:0;transition:opacity 2.4s 3s}
+.names{position:absolute;left:0;right:0;top:calc(92*var(--u));height:var(--nh);text-align:center;will-change:transform,opacity}
+.names .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 2.2s 1.7s ease-in-out;padding:0 calc(36*var(--u))}
 .names .n{font-size:min(60*var(--u),var(--nh)*.285);line-height:1.12;padding:0 .2em}
 .names .amp{font:italic 400 min(34*var(--u),var(--nh)*.16)/1.15 "Cormorant Garamond",serif}
 .names .g{color:var(--gold-l);text-shadow:0 0 18px rgba(255,214,120,.5),0 1px 2px rgba(0,0,0,.5)}
 .names .m{color:#681326;opacity:.01;text-shadow:0 0 14px rgba(255,248,232,.85),0 0 5px rgba(255,248,232,.7)}
 .s1 .names .g{opacity:0}.s1 .names .m{opacity:1}
 /* date plate, sewn on the cloth banner */
-.hdate{position:absolute;top:calc(5*var(--u));left:50%;transform:translateX(-50%);padding:calc(7*var(--u)) calc(15*var(--u));white-space:nowrap;font:700 calc(15.5*var(--u))/1.25 Cinzel,serif;color:#ffe9a8;background:#6e1a2c;border:2px solid var(--gold-l);border-radius:calc(8*var(--u));box-shadow:0 3px 10px rgba(50,10,10,.45);opacity:0;transition:opacity 1.2s .3s}
-.s2 .hdate{opacity:1}
+.hdate{position:absolute;top:calc(5*var(--u));left:50%;transform:translateX(-50%);padding:calc(7*var(--u)) calc(15*var(--u));white-space:nowrap;font:700 calc(15.5*var(--u))/1.25 Cinzel,serif;color:#ffe9a8;background:#6e1a2c;border:2px solid var(--gold-l);border-radius:calc(8*var(--u));box-shadow:0 3px 10px rgba(50,10,10,.45);opacity:0;scale:.9;transition:opacity 1.2s,scale 1.2s var(--ease)}
+.s2 .hdate{opacity:1;scale:1}
 .pill{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(38,24,24,.84);color:#fff;border:1px solid rgba(255,236,200,.35);border-radius:40px;padding:13px 24px;font:600 18px/1.2 "Cormorant Garamond",serif;white-space:nowrap;transition:opacity .5s,transform .8s var(--ease)}
 button.pill{cursor:pointer}
 .pill:before{content:"";position:absolute;inset:-1px;border-radius:40px;border:2px solid rgba(255,220,150,.6);animation:ring 2.2s infinite}
@@ -89,9 +94,8 @@ button.pill{cursor:pointer}
 .hint b{display:inline-block;margin-left:8px;width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);animation:bob 1.5s infinite}
 .petal{position:absolute;top:-24px;width:13px;animation:fall 9s linear infinite;animation-play-state:paused;opacity:0;transition:opacity 1.5s}
 .s2 .petal{animation-play-state:running;opacity:.95}
-.veil{position:absolute;inset:0;background:#0b1036;transition:opacity 1s}
+.veil{position:absolute;inset:0;background:#020309;transition:opacity 1s}
 .ready .veil{opacity:0;visibility:hidden;transition:opacity 1s .4s,visibility 0s 1.4s}
-@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sway{to{transform:rotate(1deg)}}
 @keyframes sway2{from{transform:scaleX(-1)}to{transform:rotate(-1deg) scaleX(-1)}}
 @keyframes twinkle{to{opacity:.2}}
@@ -102,14 +106,11 @@ button.pill{cursor:pointer}
 @keyframes fall{to{transform:translate3d(var(--dx),calc(100lvh + 40px),0) rotate(var(--rz)) rotateX(720deg)}}
 
 /* ---------- peacocks: perched, then fly off once the sun is up ---------- */
-.birds{z-index:6;height:100svh;pointer-events:none;--h:100svh;--shift:clamp(0px,(812*var(--u) - var(--h))*.74,112*var(--u))}
 .bird{position:absolute;bottom:calc(29*var(--u) - var(--shift));left:calc(-13*var(--u));width:calc(128*var(--u));height:calc(312*var(--u));opacity:0;transition:opacity 1s .4s}
 .ready .bird{opacity:1}
 .bird.r{transform:scaleX(-1);left:auto;right:calc(-13*var(--u));--wait:.45s}
 .bird>*{position:absolute;will-change:transform,opacity}
 .perch{inset:0;transform-origin:60% 47%}.perch img{width:100%}
-.dim{position:absolute;inset:0;transition:opacity 3s ease-in-out}
-.s1 .dim{opacity:0}.s2 .dim{visibility:hidden}
 .fly{left:calc(14*var(--u));top:calc(2*var(--u));width:calc(120*var(--u));height:calc(330*var(--u));opacity:0;transform-origin:50% 27%}
 .fly img{position:absolute}
 .fly .b{width:100%}
@@ -266,10 +267,11 @@ button.btn{background:var(--maroon);color:#fff;border:0;border-radius:30px;paddi
 
 <!-- ================= OPENING ================= -->
 <div class="hero fix" id="hero">
- <div class="sky"><i class="morn abs"></i><i class="dawn abs"></i><i class="dark abs"></i><div class="sun"><img src="art/rays.webp" alt=""></div></div>
+ <div class="sky"><i class="morn abs"></i><i class="dawn abs"></i><i class="dark abs"></i><div class="sun"><img src="art/rays.webp" alt=""><i></i></div></div>
  <div class="zoom" id="far"><img class="garden" src="art/garden.webp" alt=""></div>
  <div class="zoom" id="mid"><img class="leaf sway" src="art/leaves.webp" alt=""><img class="leaf r sway2" src="art/leaves.webp" alt=""><img class="eleph" src="art/elephant.webp" alt=""></div>
  <div class="zoom" id="near"><img class="rail" src="art/balustrade.webp" alt=""><img class="arch" src="art/arch.webp" alt=""><div class="hdate" id="hDate"></div></div>
+ <div class="birds" id="birds" aria-hidden="true"></div>
  <div class="night"></div>
  <div class="stars" id="stars"></div>
  <img class="garden glow" src="art/glow.webp" alt="">
@@ -285,7 +287,6 @@ button.btn{background:var(--maroon);color:#fff;border:0;border-radius:30px;paddi
  <div class="hint pill" aria-hidden="true">Scroll to step inside<b></b></div>
 </div>
 
-<div class="birds fix" id="birds" aria-hidden="true"></div>
 <div class="frame fix" id="frame" aria-hidden="true"><i></i><i></i><img class="b" src="art/frame-bottom.webp" alt=""><img class="t" src="art/frame-top.webp" alt=""></div>
 
 <!-- ================= CONTENT ================= -->
@@ -392,7 +393,7 @@ const INVITE = {
   "music": "song.mp3",
   "musicStart": 0,
   "photos": [],
-  "url": "https://anjaligotlucky.github.io/15-feb/",
+  "url": "https://anjaliwedslakhan.vercel.app/",
   "events": [
     {
       "name": "Haldi & Mehandi",
@@ -443,25 +444,24 @@ $("#hDate").textContent = `${fmt(INVITE.date, {day: "numeric", month: "long", ye
 /* ---------- small lights, petals, birds ---------- */
 const fill = (id, n, f) => $(id).innerHTML = Array.from({length: n}, (_, i) => f(i)).join("");
 fill("#stars", 3, () => `<i>${Array.from({length: 17}, () => { const s = rand(1, 2.8); return `<b style="left:${rand(8, 92)}%;top:${rand(9, 46)}%;width:${s}px;height:${s}px"></b>`; }).join("")}</i>`);
-fill("#flies", 10, () => `<i style="left:${rand(6, 92)}%;top:${rand(50, 80)}%;--x:${rand(-26, 26)}px;--y:${rand(-26, 16)}px;animation-duration:${rand(3, 6)}s;animation-delay:-${rand(0, 5)}s"></i>`);
-fill("#petals", 11, () => `<img src="art/petal.webp" alt="" class="petal" style="left:${rand(2, 94)}%;scale:${rand(.6, 1.1)};--dx:${rand(-70, 70)}px;--rz:${rand(200, 700)}deg;animation-duration:${rand(7, 13)}s;animation-delay:-${rand(0, 12)}s">`);
+fill("#flies", 8, () => `<i style="left:${rand(6, 92)}%;top:${rand(50, 80)}%;--x:${rand(-26, 26)}px;--y:${rand(-26, 16)}px;animation-duration:${rand(3, 6)}s;animation-delay:-${rand(0, 5)}s"></i>`);
+fill("#petals", 8, () => `<img src="art/petal.webp" alt="" class="petal" style="left:${rand(2, 94)}%;scale:${rand(.6, 1.1)};--dx:${rand(-70, 70)}px;--rz:${rand(200, 700)}deg;animation-duration:${rand(7, 13)}s;animation-delay:-${rand(0, 12)}s">`);
 // diyas on the pond, in art units from the left and bottom; the middle one burns from the start
 fill("#diyas", 7, i => { const [x, y] = [[187, 236], [142, 224], [232, 224], [100, 211], [275, 211], [122, 194], [252, 194]][i], d = i ? .15 + Math.ceil(i / 2) * .22 : 0;
   return `<div class="diya${i ? "" : " first"}" style="left:calc(${x - 8.5}*var(--u));bottom:calc(${y}*var(--u) - var(--shift))"><img src="art/diya.webp" alt="" width="100%"><div class="f" style="transition-delay:${d}s"><img src="art/flame.webp" alt="" style="animation-delay:-${rand(0, 1)}s"></div></div>`; });
-birds.innerHTML = ["", " r"].map(r => `<div class="bird${r}"><div class="perch"><img src="art/peacock.webp" alt=""><img class="dim" src="art/peacock-night.webp" alt=""></div><div class="fly"><img class="w" src="art/fly-wing.webp" alt=""><img class="w w2" src="art/fly-wing.webp" alt=""><img class="b" src="art/fly-body.webp" alt=""></div></div>`).join("");
-Promise.race([Promise.all($$("#hero img,#birds img").map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 6000))]).then(() => [hero, birds].forEach(e => e.classList.add("ready")));
+birds.innerHTML = ["", " r"].map(r => `<div class="bird${r}"><div class="perch"><img src="art/peacock.webp" alt=""></div><div class="fly"><img class="w" src="art/fly-wing.webp" alt=""><img class="w w2" src="art/fly-wing.webp" alt=""><img class="b" src="art/fly-body.webp" alt=""></div></div>`).join("");
+Promise.race([Promise.all($$("#hero img").map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 6000))]).then(() => hero.classList.add("ready"));
 
 /* ---------- opening: diyas, sunrise, morning ---------- */
 let opened = false;
 function openInvite() {
   if (opened) return; opened = true;
-  const add = c => [hero, birds].forEach(e => e.classList.add(c));
-  add("opened"); add("lit");
-  setTimeout(add, calm ? 0 : 1500, "s1");
-  setTimeout(add, calm ? 0 : 4300, "s2");
-  if (!calm) setTimeout(add, 6000, "go");
-  $$(".content img,.end img,.frame img").forEach(i => i.decode().catch(() => {}));
-  setTimeout(() => document.body.classList.remove("locked"), calm ? 0 : 3400);
+  const add = (c, ms) => setTimeout(() => hero.classList.add(c), calm ? 0 : ms);
+  hero.classList.add("opened", "lit"); add("s1", 1300); add("s2", 7300);
+  if (!calm) add("go", 8800);
+  setTimeout(() => document.body.classList.remove("locked"), calm ? 0 : 4800);
+  // unpack the pictures below one by one, after the sunrise: all at once made it stutter
+  setTimeout(async () => { for (const i of $$(".frame img,.content img,.end img")) await i.decode().catch(() => {}); }, calm ? 0 : 7600);
   if (!mBtn.classList.contains("show")) startMusic();
 }
 const startMusic = () => INVITE.music && audio.play().then(() => mBtn.classList.add("show")).catch(() => {});
@@ -593,7 +593,6 @@ function draw() {
     const n = ramp(p, 0, .2); names.style.opacity = 1 - n; names.style.transform = `translate3d(0,${-p * vh * .5}px,0)`; hint.style.opacity = p > .01 ? 0 : "";
   }
   frame.style.visibility = inn ? "visible" : "hidden"; frame.style.opacity = inn;
-  birds.style.opacity = 1 - out; // only fades with the scene: the birds fly by the clock, not by scroll
   // timeline
   const q = Math.min(1, Math.max(0, (y + vh * .62 - tlTop) / tlH));
   if (q > 0 && y < tlTop + tlH) { line.style.transform = `scaleY(${q})`; nodes.forEach(n => n.style.transform = `rotate(${y * .35}deg)`); }
